@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#21152f" />
+  <title>For Buna ♡</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    :root {
+      --pink: #f7b9d8;
+      --lavender: #cbb8ff;
+      --ink: #261b35;
+      --muted: #74677f;
+      --white: #fffaff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: #21152f;
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    .stars, .hearts {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .star {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: #fff; opacity: .65; animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle { 0%,100% {opacity:.2; transform:scale(.7)} 50% {opacity:1; transform:scale(1.5)} }
+    .page {
+      display: none; position: relative; z-index: 1; min-height: 100svh;
+      padding: 34px 18px; align-items: center; justify-content: center;
+    }
+    .page.active { display: flex; animation: appear .7s ease both; }
+    @keyframes appear { from {opacity:0; transform:translateY(14px)} to {opacity:1; transform:translateY(0)} }
+    .panel {
+      width: min(100%, 620px); padding: clamp(26px, 6vw, 48px);
+      border: 1px solid rgba(255,255,255,.45); border-radius: 28px;
+      background: rgba(255,250,255,.96); box-shadow: 0 24px 80px rgba(0,0,0,.28);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .panel::before {
+      content:""; position:absolute; width:220px; height:220px; border-radius:50%;
+      background:rgba(247,185,216,.2); top:-130px; right:-80px;
+    }
+    .eyebrow {
+      color:#a56b9b; font-size:.76rem; font-weight:700; letter-spacing:.17em;
+      text-transform:uppercase; position:relative;
+    }
+    h1,h2 { font-family:'Playfair Display',serif; position:relative; }
+    h1 { font-size:clamp(2.6rem,9vw,4.6rem); line-height:1.05; margin:15px 0; color:#573b68; }
+    h2 { font-size:clamp(2rem,7vw,3rem); color:#573b68; margin:12px 0 18px; }
+    p { line-height:1.85; color:var(--muted); position:relative; }
+    .hero-art { font-size:4.5rem; margin:18px 0 8px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 50% { transform:translateY(-10px) rotate(3deg); } }
+    .btn {
+      border:0; border-radius:999px; padding:14px 24px; margin:9px 5px 0;
+      color:#fff; font-weight:700; cursor:pointer;
+      background:linear-gradient(110deg,#d98dbb,#9c83d8);
+      box-shadow:0 9px 22px rgba(173,119,183,.3); transition:.2s;
+    }
+    .btn:hover { transform:translateY(-2px); filter:brightness(1.05); }
+    .btn.secondary { background:#f3e8f4; color:#805b88; box-shadow:none; }
+    .letter {
+      text-align:left; background:#fff6fb; border:1px solid #f3d8e9;
+      border-radius:20px; padding:22px; margin:20px 0; position:relative;
+    }
+    .letter p { margin:0 0 13px; color:#65556d; }
+    .letter p:last-child { margin-bottom:0; }
+    .signature { text-align:right; color:#a56b9b; font-weight:700; margin-top:18px; }
+    .memory-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:22px 0; }
+    .memory {
+      min-height:125px; border-radius:18px; padding:17px 12px;
+      background:linear-gradient(145deg,#fff0f7,#eee8ff);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      border:1px solid #f0dced;
+    }
+    .memory span { font-size:1.8rem; margin-bottom:8px; }
+    .memory strong { color:#76527e; font-size:.94rem; }
+    .memory small { color:#95869c; margin-top:5px; }
+    .gift-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:24px 0; }
+    .gift {
+      min-height:105px; border:1px solid #ead8f0; border-radius:17px;
+      background:#f8effb; color:#805b88; font-size:2rem; cursor:pointer; transition:.2s;
+    }
+    .gift:hover { transform:translateY(-4px); background:#fceaf4; }
+    .gift.opened { background:#fff4fa; font-size:1rem; padding:9px; }
+    .final-heart { font-size:5rem; animation: heartbeat 1.2s infinite; margin:8px 0; }
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.16)} 30%{transform:scale(1)} 45%{transform:scale(1.1)} }
+    .footer-note { font-size:.78rem; opacity:.8; margin-top:24px; }
+    .floating-heart { position:absolute; bottom:-30px; font-size:18px; animation: rise 6s linear forwards; opacity:.8; }
+    @keyframes rise { to { transform:translateY(-110vh) rotate(35deg); opacity:0; } }
+    .progress { width:min(100%,620px); height:4px; background:rgba(255,255,255,.2); border-radius:9px; margin:0 auto 15px; overflow:hidden; }
+    .progress > div { height:100%; width:20%; background:linear-gradient(90deg,#f7b9d8,#cbb8ff); transition:width .4s; }
+    @media(max-width:430px) {
+      .page { padding:20px 13px; }
+      .panel { border-radius:23px; padding:27px 20px; }
+      .memory-grid { gap:9px; }
+      .memory { min-height:118px; }
+      .gift-grid { gap:7px; }
+      .gift { min-height:88px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <main>
+    <section class="page active" id="page1">
+      <div style="width:min(100%,620px)">
+        <div class="progress"><div id="progress"></div></div>
+        <div class="panel">
+          <div class="eyebrow">a tiny message for someone special</div>
+          <div class="hero-art">🌙💗</div>
+          <h1>Hey, Buna!</h1>
+          <p>Ada seseorang yang mau menyampaikan sesuatu.<br>Orangnya agak ceroboh, tapi sayangnya banyak banget. Hehe.</p>
+          <button class="btn" onclick="goTo(2)">Buka pesannya ♡</button>
+          <div class="footer-note">dibuat khusus untuk Buna ✨</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page2">
+      <div style="width:min(100%,620px)">
+        <div class="progress"><div style="width:40%"></div></div>
+        <div class="panel">
+          <div class="eyebrow">first, let me say this</div>
+          <h2>Aku mau minta maaf...</h2>
+          <div class="letter">
+            <p>Buna, maafin aku ya karena kemarin aku lupa ngabarin kamu.</p>
+            <p>Aku sadar, mungkin buat aku itu terlihat seperti hal kecil. Tapi aku paham, buat kamu menunggu kabar tanpa tahu aku sedang apa itu pasti nggak enak.</p>
+            <p>Maaf kalau sikap aku bikin kamu merasa ditinggalkan, nggak dianggap, atau seolah-olah aku lupa sama kamu.</p>
+            <p>Aku nggak mau mencari alasan untuk membenarkan kesalahan aku. Aku memang harusnya bisa lebih perhatian dan menyempatkan diri untuk sekadar kasih kabar.</p>
+            <p>Aku akan berusaha memperbaikinya, bukan cuma lewat kata-kata di website ini, tapi juga lewat sikap aku setelah ini.</p>
+            <div class="signature">Maaf ya, Buna. ♡</div>
+          </div>
+          <button class="btn" onclick="goTo(3)">Lanjut sedikit lagi</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page3">
+      <div style="width:min(100%,620px)">
+        <div class="progress"><div style="width:60%"></div></div>
+        <div class="panel">
+          <div class="eyebrow">little things that matter</div>
+          <h2>Buna itu berarti...</h2>
+          <p>Bukan karena harus selalu sempurna. Tapi karena ada banyak hal kecil dari kamu yang selalu punya tempat spesial di hati aku.</p>
+          <div class="memory-grid">
+            <div class="memory"><span>😊</span><strong>Senyum kamu</strong><small>yang bikin ikut senang</small></div>
+            <div class="memory"><span>💬</span><strong>Cerita kamu</strong><small>yang selalu ingin aku dengar</small></div>
+            <div class="memory"><span>🌷</span><strong>Perhatian kamu</strong><small>yang sering aku anggap biasa</small></div>
+            <div class="memory"><span>🫶</span><strong>Kehadiran kamu</strong><small>yang nggak ingin aku sia-siakan</small></div>
+          </div>
+          <button class="btn" onclick="goTo(4)">Ada kejutan kecil ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page4">
+      <div style="width:min(100%,620px)">
+        <div class="progress"><div style="width:80%"></div></div>
+        <div class="panel">
+          <div class="eyebrow">open these little hearts</div>
+          <h2>Pesan rahasia buat Buna</h2>
+          <p>Sentuh satu per satu ya. Ada pesan kecil di dalamnya 💌</p>
+          <div class="gift-grid">
+            <button class="gift" onclick="openGift(this, 'Aku suka saat kamu cerita banyak hal ke aku. Jangan berhenti jadi diri kamu sendiri ya.')">💝</button>
+            <button class="gift" onclick="openGift(this, 'Kamu pantas dapat kabar, perhatian, dan kepastian. Aku mau belajar memberikan itu.')">🎀</button>
+            <button class="gift" onclick="openGift(this, 'Kalau aku sedang sibuk, aku akan berusaha bilang dulu. Bukan menghilang begitu saja.')">💌</button>
+          </div>
+          <p id="giftHint" style="font-size:.9rem">Tiga-tiganya punya pesan. Jangan ada yang kelewat!</p>
+          <button class="btn" onclick="goTo(5)">Ke pesan terakhir ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page5">
+      <div style="width:min(100%,620px)">
+        <div class="progress"><div style="width:100%"></div></div>
+        <div class="panel">
+          <div class="eyebrow">one last thing</div>
+          <div class="final-heart">💗</div>
+          <h2>Untuk Buna, selalu.</h2>
+          <p>Aku nggak janji nggak akan pernah melakukan kesalahan lagi. Tapi aku mau terus belajar supaya nggak mengulang kesalahan yang sama.</p>
+          <p>Aku sayang kamu. Terima kasih sudah mau membaca pesan kecil dari aku sampai akhir.</p>
+          <p><strong>Kalau kamu sudah siap, boleh aku peluk? 🥺</strong></p>
+          <button class="btn" onclick="hug()">Peluk jauh dulu! 🫂</button>
+          <p id="hugMessage" style="font-weight:700;color:#a56b9b;min-height:28px"></p>
+          <div class="footer-note">made with love, from me to Buna ♡</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Membuat bintang kecil di latar belakang
+    const starField = document.getElementById('stars');
+    for (let i = 0; i < 75; i++) {
+      const star = document.createElement('i');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      star.style.animationDuration = (2 + Math.random() * 3) + 's';
+      starField.appendChild(star);
+    }
+
+    function goTo(number) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('page' + number).classList.add('active');
+      document.getElementById('progress').style.width = (number * 20) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (number === 5) heartRain();
+    }
+
+    function openGift(button, message) {
+      if (button.classList.contains('opened')) return;
+      button.classList.add('opened');
+      button.textContent = message;
+      const remaining = document.querySelectorAll('.gift:not(.opened)').length;
+      document.getElementById('giftHint').textContent =
+        remaining === 0 ? 'Semuanya sudah dibuka. Semoga kamu tersenyum, Buna! ♡' :
+        `Masih ada ${remaining} pesan kecil yang belum dibuka.`;
+    }
+
+    function heartRain() {
+      const field = document.getElementById('hearts');
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('span');
+          heart.className = 'floating-heart';
+          heart.textContent = ['💗','💖','💕','✨','🌸'][Math.floor(Math.random()*5)];
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.animationDuration = (4 + Math.random()*3) + 's';
+          field.appendChild(heart);
+          setTimeout(() => heart.remove(), 7500);
+        }, i * 180);
+      }
+    }
+
+    function hug() {
+      document.getElementById('hugMessage').textContent = 'Peluk paling hangat dari jauh untuk Buna! 🫂💗';
+      heartRain();
+    }
+  </script>
+</body>
+</html>
